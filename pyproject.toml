@@ -1,0 +1,40 @@
+[project]
+name = "Agent"
+version = "2.0.0"
+requires-python = ">=3.15"
+dependencies = [
+	"bs4>=0.0.2",
+	"ddgs>=9.16.1",
+	"langchain>=1.5.2",
+	"langchain-ollama>=1.2.0",
+	"langchain-openai>=1.8.6",
+	"pydantic>=2.14.3",
+	"rich>=15.0.0",
+]
+
+[project.scripts]
+news = "agents.news:main"
+headline = "agents.headline:main"
+stocks = "agents.stocks:main"
+weather = "agents.weather:main"
+
+[tool.pyright]
+include = ["**/*.py"]
+exclude = ["**/__pycache__", "venv", ".venv"]
+typeCheckingMode = "strict"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+fixable = ["ALL"]
+ignore = ["RUF012", "SIM117", "E722", "BLE001"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "tab"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[dependency-groups]
+dev = ["pyright>=1.1.414", "ruff>=0.17.6"]
